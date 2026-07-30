@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Modern Green & White Palette */
+  --primary: #059669;       /* Professional Emerald */
+  --primary-hover: #047857; /* Darker Emerald for hover */
+  --primary-light: #ECFDF5; /* Very light green for backgrounds */
+  --primary-border: #A7F3D0;
+  
+  --bg-body: #F9FAFB;       /* Very light gray/off-white for page background */
+  --bg-card: #FFFFFF;       /* Pure white for cards/panels */
+  
+  --text-main: #111827;     /* Almost black for high contrast */
+  --text-muted: #6B7280;    /* Medium gray for secondary text */
+  
+  --border: #E5E7EB;        /* Light gray for borders */
+  --border-hover: #D1D5DB;
+  
+  --danger: #EF4444;
+  --warning: #F59E0B;
+  --success: #10B981;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-weight: 600; color: var(--text-main); letter-spacing: -0.02em; }
+
+/* --- Navigation --- */
+.top-nav {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.nav-brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+.nav-title { color: var(--text-main); font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a { 
+  color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; 
+  transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--primary); }
+
+/* --- Layouts --- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; width: 100%; }
+.page-content { flex: 1; padding: 3rem 0; }
+
+/* --- Buttons --- */
+.btn {
+  padding: 0.65rem 1.25rem; border: none; border-radius: 6px; font-weight: 500; 
+  font-size: 0.9rem; cursor: pointer; transition: all 0.2s ease; text-decoration: none; 
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); }
+.btn-secondary:hover { background: var(--bg-body); border-color: var(--border-hover); }
+.btn-accent { background: var(--primary); color: white; } /* Alias for primary */
+
+/* --- Cards & Panels --- */
+.panel {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; 
+  box-shadow: var(--shadow-sm); padding: 1.5rem; margin-bottom: 1.5rem;
+}
+.panel-header { border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+.panel-header h3 { font-size: 1.15rem; margin: 0; }
+
+/* --- Forms --- */
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-main); margin-bottom: 0.5rem; }
+.form-control {
+  width: 100%; padding: 0.65rem 0.9rem; border: 1px solid var(--border); border-radius: 6px; 
+  font-size: 0.95rem; font-family: 'Inter', sans-serif; background: var(--bg-card); transition: all 0.2s;
+}
+.form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1); }
+
+/* --- Utilities --- */
+.text-primary { color: var(--primary); }
+.text-muted { color: var(--text-muted); }
+.text-center { text-align: center; }
+.mt-2 { margin-top: 1rem; } .mt-4 { margin-top: 2rem; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+@media (max-width: 768px) { 
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } 
+  .nav-links { display: none; } 
+  .container { padding: 0 1.25rem; }
+}
+
+/* --- Footer --- */
+.site-footer {
+  background: var(--bg-card); border-top: 1px solid var(--border); color: var(--text-muted); 
+  padding: 2rem; text-align: center; font-size: 0.85rem; margin-top: auto;
+}

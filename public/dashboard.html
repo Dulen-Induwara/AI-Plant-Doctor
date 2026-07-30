@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - AI Plant Doctor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="dashboard.html" class="nav-brand">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3C18 3 7 9 7 20C7 26.0751 11.9249 31 18 31C24.0751 31 29 26.0751 29 20C29 9 18 3 18 3Z" fill="#059669"/>
+        <path d="M18 31V16" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M18 23L13 18" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M18 19L23 14" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div class="nav-title">AI Plant Doctor</div>
+    </a>
+    <div class="nav-links">
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="about.html">About</a>
+      <a href="diagnose.html">New Diagnostic</a>
+      <a href="#" id="logout-btn">Logout</a>
+    </div>
+  </nav>
+  <main class="page-content">
+    <div class="container">
+      <div style="margin-bottom: 2.5rem;">
+        <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 0.25rem;">Welcome back,</p>
+        <h1 style="font-size: 2rem;" id="user-name">Botanist.</h1>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Diagnostic History</h3>
+          <a href="diagnose.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">+ New Scan</a>
+        </div>
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="text-align: left; border-bottom: 1px solid var(--border);">
+                <th style="padding: 0.75rem 0.5rem; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; font-weight: 600;">Date</th>
+                <th style="padding: 0.75rem 0.5rem; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; font-weight: 600;">Species</th>
+                <th style="padding: 0.75rem 0.5rem; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; font-weight: 600;">Pathology</th>
+                <th style="padding: 0.75rem 0.5rem; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; font-weight: 600;">Severity</th>
+                <th style="padding: 0.75rem 0.5rem; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; font-weight: 600; text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="history-body">
+              <tr><td colspan="5" style="padding: 2rem; text-align: center; color: var(--text-muted);">Loading history...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script>
+    Auth.protect();
+    const user = Auth.getUser();
+    if(user) document.getElementById('user-name').textContent = user.full_name + '.';
+    document.getElementById('logout-btn').onclick = (e) => { e.preventDefault(); Auth.logout(); };
+
+    async function loadHistory() {
+      try {
+        const res = await fetch('/api/diagnoses', { headers: { 'Authorization': `Bearer ${Auth.getToken()}` } });
+        if(res.status === 401 || res.status === 403) return Auth.logout();
+        
+        const history = await res.json();
+        const tbody = document.getElementById('history-body');
+        
+        if (history.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="padding: 2rem; text-align: center; color: var(--text-muted);">No diagnostics recorded yet. <a href="diagnose.html" style="color:var(--primary); font-weight:500;">Run your first scan.</a></td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = history.map(h => {
+          const statusColor = h.status === 'healthy' ? 'var(--success)' : h.status === 'diseased' ? 'var(--danger)' : 'var(--warning)';
+          const sevColor = h.severity === 'High' ? 'var(--danger)' : h.severity === 'Medium' ? 'var(--warning)' : 'var(--success)';
+          return `
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 1rem 0.5rem; color: var(--text-muted); font-size: 0.9rem;">${h.created_at}</td>
+              <td style="padding: 1rem 0.5rem; font-weight: 500;">${h.species}</td>
+              <td style="padding: 1rem 0.5rem;"><span style="color: ${statusColor}; font-weight: 600; background: ${statusColor}15; padding: 0.25rem 0.75rem; border-radius: 99px; font-size: 0.8rem;">${h.pathology}</span></td>
+              <td style="padding: 1rem 0.5rem;"><span style="color: ${sevColor}; font-weight: 600;">${h.severity}</span></td>
+              <td style="padding: 1rem 0.5rem; text-align: right;">
+                <button onclick="deleteRecord(${h.id})" style="background:none; border:none; color: var(--danger); cursor:pointer; font-size:0.85rem; font-weight:500;">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (err) { console.error(err); }
+    }
+
+    async function deleteRecord(id) {
+      if (!confirm('Are you sure you want to delete this diagnostic record?')) return;
+      try {
+        const res = await fetch(`/api/diagnoses/${id}`, { 
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${Auth.getToken()}` } 
+        });
+        if (res.ok) loadHistory();
+      } catch (err) { console.error('Failed to delete', err); }
+    }
+
+    loadHistory();
+  </script>
+</body>
+</html>

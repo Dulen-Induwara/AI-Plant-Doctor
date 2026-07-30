@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Specimen Diagnostic - AI Plant Doctor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="dashboard.html" class="nav-brand">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3C18 3 7 9 7 20C7 26.0751 11.9249 31 18 31C24.0751 31 29 26.0751 29 20C29 9 18 3 18 3Z" fill="#059669"/>
+        <path d="M18 31V16" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M18 23L13 18" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M18 19L23 14" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div class="nav-title">AI Plant Doctor</div>
+    </a>
+    <div class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="about.html">About</a>
+      <a href="diagnose.html" class="active">New Diagnostic</a>
+      <a href="#" id="logout-btn">Logout</a>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <div class="container" style="max-width: 800px;">
+      <div style="margin-bottom: 2.5rem;">
+        <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Submit Specimen</h1>
+        <p class="text-muted" style="font-size: 1rem;">Upload a high-resolution image for immediate AI pathology assessment.</p>
+      </div>
+
+      <div class="panel">
+        <div id="upload-area" style="border: 2px dashed var(--border); border-radius: 8px; padding: 4rem 2rem; text-align: center; cursor: pointer; transition: all 0.2s ease; background: var(--bg-body);">
+          <div style="width: 56px; height: 56px; background: var(--primary-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <p style="font-size: 1.05rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.5rem;">Drag & Drop Specimen Image</p>
+          <p class="text-muted" style="font-size: 0.9rem;">or click to browse files (Max 5MB)</p>
+          <input type="file" id="file-input" accept="image/*" hidden>
+        </div>
+
+        <div id="preview-area" style="display: none;">
+          <img id="preview-img" src="" style="width: 100%; max-height: 320px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid var(--border);">
+          <div style="display: flex; gap: 1rem;">
+            <button id="analyze-btn" class="btn btn-primary" style="flex: 1; padding: 0.75rem; font-size: 0.95rem;">Initiate Diagnostic Sequence</button>
+            <button id="cancel-btn" class="btn btn-secondary" style="padding: 0.75rem 1.5rem;">Cancel</button>
+          </div>
+        </div>
+
+        <div id="loading-area" style="display: none; text-align: center; padding: 3rem 1rem;">
+          <div style="width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 1.5rem;"></div>
+          <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+          <p style="font-size: 1.15rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.5rem;">Analyzing Specimen...</p>
+          <p class="text-muted" style="font-size: 0.9rem;">Cross-referencing with our global botanical database.</p>
+        </div>
+
+        <div id="results-area" style="display: none;">
+          <div class="panel-header" style="border-bottom: 2px solid var(--primary);">
+            <h3>Official Diagnostic Report</h3>
+            <span class="text-muted" style="font-size: 0.8rem; font-weight: 500;">Ref: #APD-<span id="ref-num"></span></span>
+          </div>
+          
+          <div style="display: flex; gap: 1.5rem; margin-bottom: 2rem; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 140px; background: var(--bg-body); padding: 1.25rem; border-radius: 8px; border: 1px solid var(--border);">
+              <p class="text-muted" style="font-size: 0.7rem; text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Status</p>
+              <p id="res-status" style="font-weight: 700; font-size: 1.1rem; color: var(--text-main);"></p>
+            </div>
+            <div style="flex: 1; min-width: 140px; background: var(--bg-body); padding: 1.25rem; border-radius: 8px; border: 1px solid var(--border);">
+              <p class="text-muted" style="font-size: 0.7rem; text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Species</p>
+              <p id="res-species" style="font-weight: 700; font-size: 1.1rem; color: var(--text-main);"></p>
+            </div>
+            <div style="flex: 1; min-width: 140px; background: var(--bg-body); padding: 1.25rem; border-radius: 8px; border: 1px solid var(--border);">
+              <p class="text-muted" style="font-size: 0.7rem; text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Severity</p>
+              <p id="res-severity" style="font-weight: 700; font-size: 1.1rem; color: var(--text-main);"></p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Clinical Notes</label>
+            <p id="res-notes" style="background: var(--bg-body); padding: 1.25rem; border-radius: 8px; font-size: 0.95rem; line-height: 1.7; color: var(--text-main); border-left: 3px solid var(--primary); border: 1px solid var(--border);"></p>
+          </div>
+
+          <div class="grid-2" style="margin-top: 1.5rem;">
+            <div style="background: var(--primary-light); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--primary-border);">
+              <label style="color: var(--primary); margin-bottom: 0.75rem; display:block; font-weight:600; font-size:0.8rem; text-transform:uppercase;">Prescription (Treatment)</label>
+              <ul id="res-treatment" style="padding-left: 1.2rem; color: var(--text-main); line-height: 1.8;"></ul>
+            </div>
+            <div style="background: #FFFBEB; padding: 1.5rem; border-radius: 8px; border: 1px solid #FDE68A;">
+              <label style="color: #B45309; margin-bottom: 0.75rem; display:block; font-weight:600; font-size:0.8rem; text-transform:uppercase;">Prophylaxis (Prevention)</label>
+              <ul id="res-prevention" style="padding-left: 1.2rem; color: var(--text-main); line-height: 1.8;"></ul>
+            </div>
+          </div>
+
+          <button id="new-scan-btn" class="btn btn-secondary mt-4" style="width: 100%; padding: 0.75rem; font-size: 0.95rem;">Analyze New Specimen</button>
+        </div>
+        
+        <div id="error-area" style="display: none; background: #FEF2F2; border: 1px solid #FECACA; color: var(--danger); padding: 1rem; border-radius: 8px; margin-top: 1.5rem; font-size: 0.9rem;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    Auth.protect();
+    document.getElementById('logout-btn').onclick = (e) => { e.preventDefault(); Auth.logout(); };
+
+    const originalFetch = window.fetch;
+    window.fetch = async (url, options = {}) => {
+      if (url.includes('/api/diagnose')) {
+        options.headers = options.headers || {};
+        options.headers['Authorization'] = `Bearer ${Auth.getToken()}`;
+      }
+      return originalFetch(url, options);
+    };
+  </script>
+</body>
+</html>

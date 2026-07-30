@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Access Portal - AI Plant Doctor</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-container { display: flex; min-height: calc(100vh - 64px); }
+    .auth-branding {
+      flex: 1; background: var(--primary); color: white; padding: 4rem; 
+      display: flex; flex-direction: column; justify-content: center; position: relative;
+    }
+    .auth-branding h2 { font-size: 2.25rem; line-height: 1.2; margin-bottom: 1.5rem; color: white; }
+    .auth-branding p { color: rgba(255,255,255,0.8); font-size: 1.05rem; line-height: 1.7; max-width: 400px; }
+    .auth-form-side {
+      flex: 1; background: var(--bg-body); display: flex; align-items: center; justify-content: center; padding: 2rem;
+    }
+    .auth-card { max-width: 400px; width: 100%; background: var(--bg-card); padding: 2.5rem; border-radius: 12px; box-shadow: var(--shadow-md); border: 1px solid var(--border); }
+    @media (max-width: 900px) { 
+      .auth-container { flex-direction: column; } 
+      .auth-branding { padding: 3rem 2rem; min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="index.html" class="nav-brand">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3C18 3 7 9 7 20C7 26.0751 11.9249 31 18 31C24.0751 31 29 26.0751 29 20C29 9 18 3 18 3Z" fill="#059669"/>
+        <path d="M18 31V16" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M18 23L13 18" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M18 19L23 14" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div class="nav-title">AI Plant Doctor</div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="signin.html" class="active">Access Portal</a>
+    </div>
+  </nav>
+
+  <main class="auth-container">
+    <div class="auth-branding">
+      <svg width="48" height="48" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 2rem;">
+        <path d="M18 3C18 3 7 9 7 20C7 26.0751 11.9249 31 18 31C24.0751 31 29 26.0751 29 20C29 9 18 3 18 3Z" fill="#FFFFFF" fill-opacity="0.2"/>
+        <path d="M18 31V16" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M18 23L13 18" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M18 19L23 14" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <h2>Secure Botanical<br>Diagnostics.</h2>
+      <p>Access your private portal to review historical specimen data, track pathology trends, and initiate new AI-powered assessments.</p>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-card">
+        <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Member Portal</h2>
+        <p class="text-muted" style="margin-bottom: 2rem; font-size: 0.95rem;">Secure access to your diagnostics.</p>
+
+        <div style="display: flex; border-bottom: 1px solid var(--border); margin-bottom: 2rem;">
+          <button id="tab-login" class="btn" style="flex:1; border-radius:0; border-bottom: 2px solid var(--primary); color: var(--primary); font-weight:600; padding: 0.75rem 0;">Sign In</button>
+          <button id="tab-register" class="btn" style="flex:1; border-radius:0; color: var(--text-muted); padding: 0.75rem 0;">Create Account</button>
+        </div>
+
+        <div id="auth-error" style="color: var(--danger); font-size: 0.85rem; margin-bottom: 1rem; display: none; background: #FEF2F2; padding: 0.75rem; border-radius: 6px; border: 1px solid #FECACA;"></div>
+
+        <form id="login-form">
+          <div class="form-group"><label>Email Address</label><input type="email" id="login-email" class="form-control" required></div>
+          <div class="form-group"><label>Password</label><input type="password" id="login-pass" class="form-control" required></div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem; font-size: 0.95rem; margin-top: 0.5rem;">Sign In</button>
+        </form>
+
+        <form id="register-form" style="display: none;">
+          <div class="form-group"><label>Full Name</label><input type="text" id="reg-name" class="form-control" required></div>
+          <div class="form-group"><label>Email Address</label><input type="email" id="reg-email" class="form-control" required></div>
+          <div class="form-group"><label>Password</label><input type="password" id="reg-pass" class="form-control" minlength="6" required></div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem; font-size: 0.95rem; margin-top: 0.5rem;">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script>
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const errEl = document.getElementById('auth-error');
+
+    tabLogin.onclick = () => toggleTabs(true);
+    tabRegister.onclick = () => toggleTabs(false);
+
+    function toggleTabs(isLogin) {
+      loginForm.style.display = isLogin ? 'block' : 'none';
+      registerForm.style.display = isLogin ? 'none' : 'block';
+      tabLogin.style.borderBottom = isLogin ? '2px solid var(--primary)' : 'none';
+      tabLogin.style.color = isLogin ? 'var(--primary)' : 'var(--text-muted)';
+      tabRegister.style.borderBottom = isLogin ? 'none' : '2px solid var(--primary)';
+      tabRegister.style.color = isLogin ? 'var(--text-muted)' : 'var(--primary)';
+      errEl.style.display = 'none';
+    }
+
+    async function handleAuth(e, isLogin) {
+      e.preventDefault();
+      errEl.style.display = 'none';
+      const url = isLogin ? '/api/auth/login' : '/api/auth/register';
+      const body = isLogin 
+        ? { email: document.getElementById('login-email').value, password: document.getElementById('login-pass').value }
+        : { email: document.getElementById('reg-email').value, password: document.getElementById('reg-pass').value, full_name: document.getElementById('reg-name').value };
+
+      try {
+        const res = await fetch(url, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        Auth.setToken(data.token);
+        Auth.setUser(data.user);
+        window.location.href = 'dashboard.html';
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.style.display = 'block';
+      }
+    }
+
+    loginForm.onsubmit = (e) => handleAuth(e, true);
+    registerForm.onsubmit = (e) => handleAuth(e, false);
+  </script>
+</body>
+</html>

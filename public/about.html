@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About the Creator - AI Plant Doctor</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Page-specific styles to ensure perfect layout */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .avatar {
+      width: 100px;
+      height: 100px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      flex-shrink: 0;
+    }
+    .profile-info h2 { font-size: 2rem; margin-bottom: 0.25rem; }
+    .profile-info p { color: var(--text-muted); font-size: 1.05rem; }
+    
+    .tech-stack {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .tech-tag {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 0.35rem 0.85rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--primary-border);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="top-nav">
+    <a href="index.html" class="nav-brand">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3C18 3 7 9 7 20C7 26.0751 11.9249 31 18 31C24.0751 31 29 26.0751 29 20C29 9 18 3 18 3Z" fill="#059669"/>
+        <path d="M18 31V16" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M18 23L13 18" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M18 19L23 14" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div class="nav-title">AI Plant Doctor</div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="signin.html">Access Portal</a>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <div class="container" style="max-width: 900px;">
+      
+      <!-- Hero Title -->
+      <div style="margin-bottom: 3rem; text-align: center;">
+        <p class="text-primary" style="letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem;">Project Vision & Creator</p>
+        <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Engineering the Future of Agriculture.</h1>
+        <p class="text-muted" style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+          Bridging the gap between advanced artificial intelligence and practical botanical science.
+        </p>
+      </div>
+
+      <!-- Creator Profile Card -->
+      <div class="panel" style="padding: 2.5rem;">
+        <div class="profile-header">
+          <div class="avatar">DI</div>
+          <div class="profile-info">
+            <h2>Dulen Induwara</h2>
+            <p>Creator, Lead Developer & Systems Architect</p>
+            <div class="tech-stack">
+              <span class="tech-tag">Full-Stack Development</span>
+              <span class="tech-tag">AI Integration</span>
+              <span class="tech-tag">UI/UX Design</span>
+            </div>
+          </div>
+        </div>
+        
+        <div style="border-top: 1px solid var(--border); padding-top: 2rem;">
+          <h3 style="font-size: 1.25rem; margin-bottom: 1rem;">The Vision</h3>
+          <p class="text-muted" style="line-height: 1.8; margin-bottom: 1.5rem;">
+            The AI Plant Doctor platform was conceptualized and engineered to solve a critical challenge in modern agriculture: the rapid, accurate identification of plant pathology. By leveraging state-of-the-art multimodal AI models and secure, enterprise-grade data architecture, this platform provides farmers and botanists with instant, actionable clinical diagnostics.
+          </p>
+          <p class="text-muted" style="line-height: 1.8;">
+            Currently in Grade 8, Dulen Induwara developed this comprehensive system as a flagship initiative for the <strong style="color: var(--text-main);">2026 All Island Innovation Competition</strong>. The project demonstrates a deep commitment to utilizing emerging technologies to build sustainable, real-world solutions for global food security.
+          </p>
+        </div>
+      </div>
+
+      <!-- Technical Architecture Card -->
+      <div class="panel" style="padding: 2.5rem;">
+        <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem;">Technical Architecture</h3>
+        <div class="grid-3">
+          <div>
+            <p style="font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 0.5rem;">Backend Engine</p>
+            <p style="font-weight: 500;">Node.js & Express</p>
+          </div>
+          <div>
+            <p style="font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 0.5rem;">Database</p>
+            <p style="font-weight: 500;">SQLite (WAL Mode)</p>
+          </div>
+          <div>
+            <p style="font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 0.5rem;">AI Vision Model</p>
+            <p style="font-weight: 500;">Groq / Qwen 3.6 27B</p>
+          </div>
+          <div>
+            <p style="font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 0.5rem;">Security</p>
+            <p style="font-weight: 500;">JWT & Bcrypt Hashing</p>
+          </div>
+          <div>
+            <p style="font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 0.5rem;">Frontend</p>
+            <p style="font-weight: 500;">Vanilla JS & CSS3</p>
+          </div>
+          <div>
+            <p style="font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 0.5rem;">Deployment</p>
+            <p style="font-weight: 500;">Cloud Infrastructure</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2024 AI Plant Doctor. Engineered by Dulen Induwara. All rights reserved.</p>
+  </footer>
+</body>
+</html>
